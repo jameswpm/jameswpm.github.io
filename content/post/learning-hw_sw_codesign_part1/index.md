@@ -1,96 +1,105 @@
 ---
-title: Learning SW/HW Co-design - Part 1
-summary: First post with my learning journey on SW/HW Co-design
-date: 2026-11-26
+title: Learning HW/SW Co-Design - Part 1
+summary: First post in my learning journey on HW/SW Co-Design
+date: 2026-12-17
 
 authors:
+
   - admin
 
 tags:
   - Study With Me
   - Lessons Learned
-  - SW/HW Co-design
+  - HW/SW Co-Design
 
 params:
   categories: 
     - Tech
-draft: true
 ---
-This post is the first part of my study notes and example projects while I'm learning about Sofware/Hardware (SW/HW) Co-Design. It'll potentially be a series on this blog, since I'm planning to work on this topic for some time. The general ideia is to get a general idea of the state-of-the-art in the area and exercise some of the main topics in a project-based manner.
 
-Given my context,  I'm absolutely a software person. Of course, I have some Hardware knowledge from undergraduation (and from some earlier experiments at a time when I "built" my own home computers, buying some suspect second-hand DDR2 RAM memories, but this is history for another time) and computer architecture is a subject I have some experience in a coursework level. However, my whole experience as SWE and researcher is much more attached to the programming craft and sofware engineering.
+This post is the first part of my study notes and example projects as I learn about Hardware/Software (HW/SW) Co-Design. It may become a series on this blog, since I plan to work on this topic for some time. I want to understand the state of the art and explore main topics through projects.
 
-More recentely, I started to learn about SW/HW Co-design and decided to share my main resources and some interesting discoveries.
+Given my background, I am very much a software person. I do have some hardware knowledge from my undergraduate years and from earlier experiments[^1] (I also remember when I followed some technical bootcamps and DIY foruns trying to "build" my own computers using some questionable second-hand DDR2 RAM, but that is a story for another time).
 
-Let's start by what it is and what exactly I plan to cover with these texts.
+I have some coursework-level experience with computer architecture, but my experience as a SWE and researcher is much more closely tied to the craft of programming and software engineering.
 
-## What is the idea of SW/HW Co-design?
+More recently, I started learning about HW/SW Co-Design and decided to share my main resources and a few interesting discoveries.
 
-There is this "common sense" regarding the abstraction level of the computer programming and software engineering work.
+Let's start with what it is and what I plan to cover in these texts.
 
-Essentially, it says that we write our programs using a high-level language given instructions to the computer and these instructions are transformed in a lower level description by some tech withcraft. These low-level instructions are then again transformed in another even lower level representation and so on until we get something siliar to a full binary file (containing only 0s and 1s) that can finally be converted in electric signals and run in actual hardware.
+## What is the idea of HW/SW Co-Design?
 
-Of course, this explanantion is uber shallow and I'm purposefully ommiting details (and differences) between code generation,compilation, transpilation, interpretation, translation, and so on. The idea is to have this vizualization of the proccess in turning the *description of a process or application* expressed in a language that we are capable of reading (very often quite close to English-like syntax, but not only) and turn it in a *instruction set* in a machine-readable format that the hardware will execute.
+There is this "common sense" regarding the abstraction level of computer programming and software engineering work.
+
+Essentially, it says that we write our programs in a high-level language and give the computer instructions. These instructions are transformed into a lower-level description by some tech wizardry. Then those low-level instructions become an even lower-level representation, and so on, until we end up with something similar to a full binary file. That file, containing only 0s and 1s, can finally be converted into electrical signals and run on actual hardware.
+
+Of course, this explanation is very shallow, and I am purposefully omitting details and differences between code generation, compilation, transpilation, interpretation, translation, and so on. The idea is to visualize the process of turning the *description of a process or application* into an *instruction set* in a machine-readable format that hardware can execute.
 
 This is the software layer.
 
-The Hardware development is meant to design the best integrated circuits (an assembly of electronic circuits) and the ways they interact with each other optimally to execute a *set of instructions* (the one defined by the software). They usually are combined in complex systems with input/output mechanims to allow interaction with external entities (humans, other systems, mechanical equipaments, etc).
+Hardware development focuses on designing integrated circuits and optimizing how their components interact. The goal is to execute a *set of instructions* defined by the software. They are usually integrated into complex systems with input/output mechanisms that enable interaction with external entities, such as humans, other systems, and mechanical equipment.
 
 This is the hardware layer.
 
-One problem with this specific layer design is that more often than not, software people will try to optimize their programs (interacting with different layers  of it) to adapt it as best as possible to a existent general purpose hardware, capable of execute a huge set of different instructions.
+One problem with this specific layered design is that, more often than not, software people will try to optimize their programs to adapt them as well as possible to existing general-purpose hardware built to handle many kinds of workloads.
 
-In the other side, hardware people will concentrate their efforts in make the hardware work as best as possible, given the physical constrainsts of electronics, allowing the execution of a huge set of instructions and interacting with different input/output equipments.
+On the other hand, hardware people will focus on making the hardware work as well as possible, given the physical constraints of electronics. They aim to enable the execution of a set of instructions and interaction with different input/output equipment. The tasks in hardware design involve creating it for specific workloads in integrated circuits.
 
-Altough especialized hardware (whcih means a set of circuits highly specialized in a single instruction) are not a novelty, this mismatch is often ignored. Software is optimized for general purpose hardware and hardware is optmized regardless the software(s) running over it.
+Although specialized hardware for specific operations or workloads is not a novelty, this mismatch is often ignored. Historically, you can generalize and say that software tends to be optimized for general-purpose hardware. Hardware is optimized regardless of the software running on it. This independent optimization is exactly where we miss opportunities for cross-layer optimization.
 
-The **Co-Design** approch then intends to provide a combined view for complex systems. This menas that the teams working on the software and the teams working on hardware will somehow work together to provide a better aproach when design such type of systems. This means that the system should be developed in a way that the hardware will be optimized for a specific software and the software will be built targeting an specific type of harware, provinding optimizations in both directions.
+The **Co-Design** approach then aims to bring these two perspectives together for complex systems. This means that software and hardware teams work together to design such systems more effectively. In practice, the system should be developed so that hardware is optimized for specific software, and software is built for specific hardware. Optimizations should go in both directions.
 
-Comtemporary systems may benefit from this approch: Systems on a Chip (SoC), FPGA-based platforms, AI accelerators and embedded systems are just a handful examples that may benefit from SW/HW Co-design.
+Contemporary systems may benefit from this approach. Systems-on-a-Chip (SoC), FPGA-based platforms, AI accelerators, and embedded systems are just a handful of examples that may benefit from HW/SW Co-Design.
 
-## A high-level view on SW/HW Co-design
+## A high-level view of HW/SW Co-Design
 
-We may split the proccess in 5 high-level steps:
+We can identify five recurring activities in a typical HW/SW Co-Design process[^2]:
 
 1. **Partitioning**
-Decide what will run in a specific (very optimized) hardware and what will run in a standard hardware (letting the optimizations for the software layer).
+Decide what will run on specific (very optimized) hardware and what will run on standard hardware (leaving the optimizations for the software layer).
 
 2. **Co‑optimization**
-The main idea here is to early choose optimization techniques that profit from both layers. IN software layer, it includes adjusts in the slgorithms to take advantage of hardware paralelism and changing while for the hardware it may include some reconfiguration to support features that simplify software.
+The main idea here is to choose optimization techniques early. In the software layer, adjustments to the algorithms take advantage of hardware parallelism and other architectural features. For hardware, this may include some reconfiguration to support features that simplify software.
 
 3. **Abstraction and Modeling**
-This is hugely important to avoid later errors and expensive fixes. As usual with modeling work, it may have many purposes, but a important one for SW/HW Co-Design is to help with the decisions providing visualizations, simulation and synchronization between the project design and implementation. Using modeling techniques to define the target functionalities, architecture, components intrecation and constraints are essential.
+This is hugely important to avoid later errors and expensive fixes. As with any modeling work, it may serve many purposes. For HW/SW Co-Design, an important one is supporting decision-making through visualizations, simulations, and synchronization between project design and implementation. Using modeling techniques to define the target functionalities, architecture, component integration, and constraints is essential.
 
 4. **Concurrency and Parallelism**
-These are keywords for SW/HW Co-Design. Explore exactly how to paralelize the tasks and where dedicate more time for optimizations are key. This is the step where we look for the models and simulations built in the previous step to decide what we can change.
+These are keywords for HW/SW Co-Design. Exploring exactly how to parallelize the tasks and where to dedicate more time for optimizations is key. This is the step where we review the models and simulations built in the previous step. We then determine what we can change.
 
 5. **Iterative Refinement**
-As expected (and usual), this whole proccess is not meant to be done in a single-shot and demands many iterations to refine the chooses.
+As expected, this whole process is not meant to be done in a single shot. It demands many iterations to refine the choices.
 
-I plan to excercise each one of these steps in future posts deeper.
+I plan to cover each of these steps in more depth in future posts.
 
-## Where to start to learn SW/HW Co-Design?
+## Where to start to learn HW/SW Co-Design?
 
-This is my personal expereince and, as I said in the begining, my experience is hugely attached to the software world and less to the hardware, so I believe a good starter point is a crash course to refresh my own understanding of the hardware parts. Of course, in this AI-piled world, we probably know the differences between a CPU and GPU and it's not hard to understand the purposes of something called "AI accelarator", but if hardware optimizations is part of the job, I need to refresh some importantd stuff about it.
+This is my personal experience, and, as I said at the beginning, it is closely tied to software and less to hardware. So I believe a good starting point is a crash course to refresh my understanding of hardware. In this AI-piled world, we probably know the differences between a CPU and GPU. It is not hard to understand the purpose of something called an "AI accelerator", but if hardware optimization is part of the job, I need to refresh some important things about it.
 
-I guess the opposite way is also true, so someone working mostly on hardware may benefit from some refreshs on software craft.
+I guess the opposite way is also true, so someone working mostly on hardware may benefit from some refreshers on software craft.
 
-From my perspective, I believe I should start reading and studying about computer architecture (it inlcudes stuff from the bascis of a CPU details to the RISC-V architecture), hardware architecture, such as its interafces and registers and mainly some level of embbedded software, which means I need to learn/remember stuff regarding firmware programming and device drivers.
+From my perspective, I should start studying computer architecture. That includes topics from the basics of a CPU to the RISC-V architecture, hardware architecture such as interfaces and registers, and some level of embedded software. That means I need to learn or remember things like how to program firmware and work with device drivers.
 
-I don't about who is reading this blogpost, but it sounds kinda fun to me. I hope to be able to keep this series and updated you if this initial excitmenet will be kept as high in the future.
+I don't know who's reading this blog post, but this sounds kinda fun to me. Even though it probably means getting back to some C code after more than a decade! I hope to keep this series updated and let you know whether this initial excitement will remain high.
 
 ### Resources
 
-This are the initial resources I plan to explore to achive an initial grasp of modern hardware development (without going too deep, since my interest is still more on software and modeling and not to become a hardware designer or something like that).
+These are the resources I plan to explore to gain an initial grasp of modern hardware development, without going too deep, since my interest is still more in software and modeling than in becoming a hardware designer.
 
-This list may (and provbably will) eveolve and change, but I took it from some suggestions in course syllabus around the web.
+This list may (and probably will) evolve, but I drew it from suggestions in an online course syllabus.
 
-- [*Computer Organization and Design RISC-V Edition: The Hardware Software Interface*](https://dl.acm.org/doi/10.5555/3153875) by David A. Patterson and John L. Hennessy: This is a 9 year old book that I believe it will help me to understand some details of more modern hardware and computer architectures.
+- [*Computer Organization and Design RISC-V Edition: The Hardware Software Interface*](https://dl.acm.org/doi/10.5555/3153875) by David A. Patterson and John L. Hennessy: This is a 9 year old book, and I believe it will help me understand some details of more modern hardware and computer architectures.
 
-- [*The Elements of Computing Systems*](https://mitpress.mit.edu/9780262140874/the-elements-of-computing-systems/) by  Noam Nisan and Shimon Schocken: This is the course book of the famous [Nand2Tetris](https://www.nand2tetris.org/) coursera course that teaches the basics of hardware technology.
+- [*The Elements of Computing Systems*](https://mitpress.mit.edu/9780262140874/the-elements-of-computing-systems/) by  Noam Nisan and Shimon Schocken: This is the course book of the famous [Nand2Tetris](https://www.nand2tetris.org/) Coursera course that teaches the basics of hardware technology.
 
-My idea is not to read them cover-to-cover, but use them as guides through this series. I selected these ones to start mainly to have a real refresh on hardware details that I learned a long time ago and be ready to follow any more recent material.
+One provides a traditional computer architecture perspective, while the other offers a more hands-on understanding of how computing systems are built.
+
+My idea is not to read them cover to cover. I want to use them as guides through this series. I selected these mainly to have a real refresh of the hardware details I learned a long time ago and to be ready to follow any more recent material.
 
 ## Next Steps
 
-In a next post I'll share the genral idea of a project and my initial results, hopefully with a completed refresh mind on hardware and computer architecture.
+In a future post, I'll share the general idea of a project for a small embedded system for fault detection and my initial results. I hope to do that with a refreshed understanding of hardware and computer architecture.
+
+[^1]: Years ago, I even taught some low-level digital logic, although without any hands-on experience with physical hardware.
+
+[^2]: I adapted it from the [Wikipedia](https://en.wikipedia.org/wiki/Hardware/software_co-design) to my own use-case. In future iterations, this may be updated.
