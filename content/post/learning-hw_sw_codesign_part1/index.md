@@ -16,9 +16,9 @@ params:
     - Tech
 draft: true
 ---
-This post is the first part of my notes and example projects while I'm learning about Sofware/Hardware (SW/HW) Co-Design. It'll potentially be a series on this blog, since I'm planning to work on this topic for some time.
+This post is the first part of my study notes and example projects while I'm learning about Sofware/Hardware (SW/HW) Co-Design. It'll potentially be a series on this blog, since I'm planning to work on this topic for some time. The general ideia is to get a general idea of the state-of-the-art in the area and exercise some of the main topics in a project-based manner.
 
-Given my context,  I'm absolutely a software person. Of course, I have some Hardware knowledge from undergraduation (and from some earlier experiments at a time when I "built" my own home computers, buying some suspect second-hand DDR2 RAM memories, but this is history for another time) and computer architecture is a subject I have some experience in a coursework level. However, my whole experience as SWE and researcher is much more attached to the programming craft and sofwae engineering.
+Given my context,  I'm absolutely a software person. Of course, I have some Hardware knowledge from undergraduation (and from some earlier experiments at a time when I "built" my own home computers, buying some suspect second-hand DDR2 RAM memories, but this is history for another time) and computer architecture is a subject I have some experience in a coursework level. However, my whole experience as SWE and researcher is much more attached to the programming craft and sofware engineering.
 
 More recentely, I started to learn about SW/HW Co-design and decided to share my main resources and some interesting discoveries.
 
@@ -67,7 +67,9 @@ These are keywords for SW/HW Co-Design. Explore exactly how to paralelize the ta
 5. **Iterative Refinement**
 As expected (and usual), this whole proccess is not meant to be done in a single-shot and demands many iterations to refine the chooses.
 
-## Where to start to laern SW/HW Co-Design?
+I plan to excercise each one of these steps in future posts deeper.
+
+## Where to start to learn SW/HW Co-Design?
 
 This is my personal expereince and, as I said in the begining, my experience is hugely attached to the software world and less to the hardware, so I believe a good starter point is a crash course to refresh my own understanding of the hardware parts. Of course, in this AI-piled world, we probably know the differences between a CPU and GPU and it's not hard to understand the purposes of something called "AI accelarator", but if hardware optimizations is part of the job, I need to refresh some importantd stuff about it.
 
@@ -87,5 +89,8 @@ This list may (and provbably will) eveolve and change, but I took it from some s
 
 - [*The Elements of Computing Systems*](https://mitpress.mit.edu/9780262140874/the-elements-of-computing-systems/) by  Noam Nisan and Shimon Schocken: This is the course book of the famous [Nand2Tetris](https://www.nand2tetris.org/) coursera course that teaches the basics of hardware technology.
 
-My idea is not to read them cover-to-cover, but use them as guides through this series.
+My idea is not to read them cover-to-cover, but use them as guides through this series. I selected these ones to start mainly to have a real refresh on hardware details that I learned a long time ago and be ready to follow any more recent material.
 
+## Next Steps
+
+In a next post I'll share the genral idea of a project and my initial results, hopefully with a completed refresh mind on hardware and computer architecture.
